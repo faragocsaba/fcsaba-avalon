@@ -81,9 +81,7 @@ function RoomPage() {
     refresh();
     const channel = supabase
       .channel(`room-${code}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "rooms", filter: `code=eq.${code}` }, () =>
-        refresh(),
-      )
+      .on("broadcast", { event: "update" }, () => refresh())
       .subscribe();
     const interval = setInterval(refresh, 15000);
     return () => {

@@ -90,6 +90,12 @@ async function mutate(code: string, fn: (g: Game) => Promise<Game> | Game): Prom
         .from("rooms")
         .update({ state: publicState(next) as never, updated_at: new Date().toISOString() })
         .eq("code", code);
+      // Notify clients without exposing any table: they refetch their own view.
+      try {
+        await db.channel(`room-${code}`).httpSend("update", {});
+      } catch (e) {
+        console.error(e);
+      }
       return next;
     }
   }
