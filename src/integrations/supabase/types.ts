@@ -17,17 +17,18 @@ export type Database = {
       room_private: {
         Row: {
           code: string
-          game: Json
+          game: NonNullable<Json>
           version: number
         }
+        ComputedFields: never
         Insert: {
           code: string
-          game: Json
+          game: NonNullable<Json>
           version?: number
         }
         Update: {
           code?: string
-          game?: Json
+          game?: NonNullable<Json>
           version?: number
         }
         Relationships: [
@@ -43,17 +44,18 @@ export type Database = {
       rooms: {
         Row: {
           code: string
-          state: Json
+          state: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           code?: string
-          state?: Json
+          state?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
