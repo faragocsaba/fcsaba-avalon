@@ -21,7 +21,7 @@ import {
 import { loadToken } from "@/lib/avalon/session";
 import { createGameSummary, downloadBlob, renderGameSummaryPng } from "@/lib/avalon/game-summary";
 import { cn } from "@/lib/utils";
-import { VoteReveal } from "@/components/avalon/VoteReveal";
+import { QuestReveal, VoteReveal } from "@/components/avalon/VoteReveal";
 
 export const Route = createFileRoute("/room/$code")({
   head: ({ params }) => ({
@@ -239,6 +239,7 @@ function GameScreen({ view, send, busy, code }: Props & { code: string }) {
   return (
     <div className="space-y-5">
       <VoteReveal view={view} code={code} />
+      <QuestReveal view={view} code={code} />
       {/* Quest track */}
       <Panel>
         <div className="flex justify-between gap-2">
