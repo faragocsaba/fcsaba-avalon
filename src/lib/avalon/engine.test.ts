@@ -46,8 +46,8 @@ describe("engine", () => {
 
     const back = addOrReconnectPlayer(started, "new-id", "béla", "secret-new");
     expect(back.players).toHaveLength(2);
-    expect(back.tokens.p1).toBe("secret-new");
-    expect(back.tokens.p0).toBe("secret-0");
+    expect(back.tokens["p1"]).toBe("secret-new");
+    expect(back.tokens["p0"]).toBe("secret-0");
     expect(() => addOrReconnectPlayer(started, "p2", "Cecil", "secret-2")).toThrow(
       "A játék már elkezdődött.",
     );
